@@ -27,7 +27,7 @@ ColumnLayout {
         visible: active
 
         sourceComponent: StyledText {
-            text: qsTr("Weather")
+            text: Weather.city ? `${Weather.temp} ${Weather.city}` : qsTr("No weather")
             color: Colours.palette.m3primary
             font.pointSize: Appearance.font.size.extraLarge
             font.weight: 500
