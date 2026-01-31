@@ -230,7 +230,8 @@ Singleton {
                 showLockStatus: bar.status.showLockStatus
             },
             clock: {
-                showIcon: bar.clock.showIcon
+                showIcon: bar.clock.showIcon,
+                clickCommand: bar.clock.clickCommand
             },
             sizes: {
                 innerWidth: bar.sizes.innerWidth,

@@ -104,6 +104,7 @@ JsonObject {
 
     component Clock: JsonObject {
         property bool showIcon: true
+        property list<string> clickCommand: []
     }
 
     component Sizes: JsonObject {

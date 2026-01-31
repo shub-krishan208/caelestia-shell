@@ -4,35 +4,64 @@ import qs.components
 import qs.services
 import qs.config
 import QtQuick
+import Quickshell
 
-Column {
+Item {
     id: root
-
     property color colour: Colours.palette.m3tertiary
+    implicitHeight: clockColumn.implicitHeight
+    implicitWidth: clockColumn.implicitWidth
 
-    spacing: Appearance.spacing.small
-
-    Loader {
-        anchors.horizontalCenter: parent.horizontalCenter
-
-        active: Config.bar.clock.showIcon
-        visible: active
-
-        sourceComponent: MaterialIcon {
-            text: "calendar_month"
-            color: root.colour
+    MouseArea {
+        anchors.fill: parent
+        visible: Config.bar.clock.clickCommand.length > 0
+        enabled: visible
+        cursorShape: Qt.PointingHandCursor
+        onClicked: {
+            Quickshell.execDetached(Config.bar.clock.clickCommand)
         }
     }
 
-    StyledText {
-        id: text
+    Column {
+        id: clockColumn
 
-        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.fill: parent
+        spacing: Appearance.spacing.small
 
-        horizontalAlignment: StyledText.AlignHCenter
-        text: Time.format(Config.services.useTwelveHourClock ? "hh\nmm\nA" : "hh\nmm")
-        font.pointSize: Appearance.font.size.smaller
-        font.family: Appearance.font.family.mono
-        color: root.colour
+        Loader {
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            active: Config.bar.clock.showIcon
+            visible: active
+
+            sourceComponent: MaterialIcon {
+                text: "calendar_month"
+                color: root.colour
+            }
+        }
+
+        StyledText {
+            id: text
+
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            horizontalAlignment: StyledText.AlignHCenter
+            text: Time.format(Config.services.useTwelveHourClock ? "hh\nmm\nA" : "hh\nmm")
+            font.pointSize: Appearance.font.size.smaller
+            font.family: Appearance.font.family.mono
+            color: root.colour
+        }
     }
 }
+
+
+// Column {
+//     id: root
+
+
+//     spacing: Appearance.spacing.small
+
+//     Loader {
+//     }
+
+// }
